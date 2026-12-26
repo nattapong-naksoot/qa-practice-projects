@@ -1,0 +1,253 @@
+{
+  "info": {
+    "_postman_id": "b0e6a930-a589-4d56-ab70-93791ba23fc7",
+    "name": "E-Commerce API Testing",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "61071438",
+    "_collection_link": "https://go.postman.co/collection/61071438-b0e6a930-a589-4d56-ab70-93791ba23fc7?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "API-PROD-001 - Get All Products",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "",
+                  "pm.test(\"Products is an array\", function () {",
+                  "    const response = pm.response.json();",
+                  "",
+                  "    pm.expect(response.products).to.be.an(\"array\");",
+                  "});",
+                  "",
+                  "pm.test(\"First product has a title\", function () {",
+                  "    const response = pm.response.json();",
+                  "",
+                  "    pm.expect(response.products[0].title).to.be.a(\"string\");",
+                  "});",
+                  "",
+                  "pm.test(\"Products list is not empty\", function () {",
+                  "    const response = pm.response.json();",
+                  "",
+                  "    pm.expect(response.products.length).to.be.above(0);",
+                  "});",
+                  "",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"All products have valid prices\", function () {",
+                  "    response.products.forEach(function (product) {",
+                  "        pm.expect(product.price).to.be.a(\"number\");",
+                  "        pm.expect(product.price).to.be.above(0);",
+                  "    });",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://dummyjson.com/products",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-PROD-002 - Add Product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "pm.test(\"Status code is 201\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has product ID\", function () {",
+                  "    const response = pm.response.json();",
+                  "",
+                  "    pm.expect(response.id).to.exist;",
+                  "});",
+                  "",
+                  "pm.test(\"Product title is correct\", function () {",
+                  "    const response = pm.response.json();",
+                  "",
+                  "    pm.expect(response.title).to.eql(\"QA Test Laptop\");",
+                  "});",
+                  "",
+                  "pm.test(\"Product price is correct\", function () {",
+                  "    const response = pm.response.json();",
+                  "",
+                  "    pm.expect(response.price).to.eql(1500);",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\": \"QA Test Laptop\",\r\n    \"price\": 1500,\r\n    \"description\": \"Laptop for API testing\",\r\n    \"category\": \"laptops\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://dummyjson.com/products/add",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "products",
+                "add"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-PROD-004 - Update Product Price",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Updated price is correct\", function () {",
+                  "    const response = pm.response.json();",
+                  "",
+                  "    pm.expect(response.price).to.eql(2000);",
+                  "});",
+                  "",
+                  "pm.test(\"Product title remains unchanged\", function () {",
+                  "    const response = pm.response.json();",
+                  "",
+                  "    pm.expect(response.title).to.eql(",
+                  "        \"Essence Mascara Lash Princess\"",
+                  "    );",
+                  "});",
+                  "",
+                  "pm.test(\"Product title remains unchanged\", function () {",
+                  "    const response = pm.response.json();",
+                  "",
+                  "    pm.expect(response.title).to.exist;",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"price\": 2000\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://dummyjson.com/products/1",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "products",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-PROD-005 - Delete Product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Product ID exists\", function () {",
+                  "    const response = pm.response.json();",
+                  "",
+                  "    pm.expect(response.id).to.exist;",
+                  "});",
+                  "",
+                  "pm.test(\"Product is marked as deleted\", function () {",
+                  "    const response = pm.response.json();",
+                  "",
+                  "    pm.expect(response.isDeleted).to.eql(true);",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "https://dummyjson.com/products/1",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "products",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
