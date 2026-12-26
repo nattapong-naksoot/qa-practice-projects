@@ -6,15 +6,13 @@ This repository contains my hands-on practice and learning activities in Softwar
 
 Skills & Tools
 
-- Manual Testing
 - API Testing
 - Test Case Design
-- Bug Reporting
 - REST API
 - Postman
 - JavaScript Assertions
 - JSON Validation
-- Agile / Scrum Fundamentals
+
 
 Projects
 
